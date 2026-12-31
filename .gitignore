@@ -1,0 +1,13 @@
+# Power BI temporary / local files
+*.tmp
+*.bak
+*.pbit
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local exports and scratch files
+*.log
+*.cache
