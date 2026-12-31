@@ -1,0 +1,24 @@
+-- Example measures for the Netflix catalog model.
+-- Adjust table/column names to match the final Power BI model.
+
+Total Titles =
+COUNTROWS ( netflix_titles )
+
+Total Movies =
+CALCULATE (
+    COUNTROWS ( netflix_titles ),
+    netflix_titles[type] = "Movie"
+)
+
+Total TV Shows =
+CALCULATE (
+    COUNTROWS ( netflix_titles ),
+    netflix_titles[type] = "TV Show"
+)
+
+Average Movie Duration (Minutes) =
+AVERAGE ( netflix_titles[Movie Duration] )
+
+-- Optional validation measure:
+Titles Reconciliation =
+[Total Movies] + [Total TV Shows]
